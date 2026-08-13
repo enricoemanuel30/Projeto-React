@@ -1,70 +1,165 @@
-# Getting Started with Create React App
+🎮 Jokenpô — React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Um jogo de Jokenpô (Pedra, Papel e Tesoura) desenvolvido em React, no qual o jogador enfrenta o computador em partidas aleatórias.
 
-## Available Scripts
+O projeto foi desenvolvido com o objetivo de praticar conceitos fundamentais do React, como componentes, estados, eventos e renderização condicional.
 
-In the project directory, you can run:
+🕹️ Sobre o projeto
 
-### `npm start`
+O jogador pode escolher entre três opções:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+✊ Pedra
+✋ Papel
+✌️ Tesoura
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Após a escolha do jogador, o computador seleciona uma opção aleatoriamente.
 
-### `npm test`
+O resultado da rodada é determinado pelas regras tradicionais do Jokenpô:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Jogador	Computador	Resultado
+✊ Pedra	✌️ Tesoura	Jogador vence
+✋ Papel	✊ Pedra	Jogador vence
+✌️ Tesoura	✋ Papel	Jogador vence
+Mesma opção	Mesma opção	Empate
+Outras combinações	—	Computador vence
 
-### `npm run build`
+O placar é atualizado automaticamente a cada rodada.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+⚛️ Conceitos de React utilizados
+useState
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+O projeto utiliza o Hook useState para controlar os dados da partida:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+const [playerChoice, setPlayerChoice] = useState("");
+const [computerChoice, setComputerChoice] = useState("");
+const [result, setResult] = useState("");
+const [playerScore, setPlayerScore] = useState(0);
+const [computerScore, setComputerScore] = useState(0);
 
-### `npm run eject`
+Esses estados armazenam:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Escolha do jogador
+Escolha do computador
+Resultado da rodada
+Pontuação do jogador
+Pontuação do computador
+Eventos
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Os botões utilizam o evento onClick para iniciar uma rodada:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+<button onClick={() => play("Pedra")}>
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Quando o botão é pressionado, a função play() é executada com a escolha correspondente.
 
-## Learn More
+Escolha aleatória do computador
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+A escolha do computador é determinada utilizando Math.random():
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+const computer =
+  choices[Math.floor(Math.random() * choices.length)];
 
-### Code Splitting
+Dessa forma, o computador pode selecionar aleatoriamente Pedra, Papel ou Tesoura.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Renderização condicional
 
-### Analyzing the Bundle Size
+O resultado da partida só aparece depois que uma rodada é realizada:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+{result && (
+  <section className="result">
+    ...
+  </section>
+)}
 
-### Making a Progressive Web App
+Enquanto nenhuma partida foi realizada, essa seção não é exibida.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+🏆 Sistema de pontuação
 
-### Advanced Configuration
+O jogo mantém uma pontuação independente para o jogador e para o computador.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Quando o jogador vence:
 
-### Deployment
+setPlayerScore((score) => score + 1);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Quando o computador vence:
 
-### `npm run build` fails to minify
+setComputerScore((score) => score + 1);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Em caso de empate, nenhuma pontuação é alterada.
+
+🔄 Reiniciar partida
+
+O botão Reiniciar executa a função resetGame(), que retorna todos os estados para seus valores iniciais:
+
+function resetGame() {
+  setPlayerChoice("");
+  setComputerChoice("");
+  setResult("");
+  setPlayerScore(0);
+  setComputerScore(0);
+}
+
+Dessa forma, é possível começar uma nova partida com o placar zerado.
+
+🎨 Interface
+
+A interface foi desenvolvida utilizando CSS, com:
+
+Layout centralizado
+Placar do jogador e computador
+Botões para as três escolhas
+Efeitos de hover
+Área para exibição do resultado
+Botão para reiniciar a partida
+Design com tema escuro
+🛠️ Tecnologias utilizadas
+React
+JavaScript
+HTML
+CSS
+Node.js
+npm
+📦 Como executar o projeto
+
+Clone o repositório:
+
+git clone https://github.com/enricoemanuel30/Projeto-React.git
+
+Entre na pasta:
+
+cd Projeto-React
+
+Instale as dependências:
+
+npm install
+
+Execute o projeto:
+
+npm start
+
+Depois, acesse:
+
+http://localhost:3000
+📁 Estrutura principal
+Projeto-React/
+│
+├── public/
+│
+├── src/
+│   ├── App.js
+│   ├── App.css
+│   └── index.js
+│
+├── package.json
+├── package-lock.json
+└── README.md
+👨‍💻 Autor
+
+Enrico Emanuel
+
+Projeto desenvolvido para praticar desenvolvimento de aplicações utilizando React e conceitos fundamentais de JavaScript.
+
+🌐 Deploy
+
+O projeto está disponível online através da Vercel:
+
+[JokenPô](https://vercel.com/enricoemanuel30s-projects/projeto-react/9fsHkp4gwRqzudv68hofk3x9XDiT)
