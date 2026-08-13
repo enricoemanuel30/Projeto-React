@@ -162,4 +162,4 @@ Projeto desenvolvido para praticar desenvolvimento de aplicações utilizando Re
 
 O projeto está disponível online através da Vercel:
 
-(JokenPô)[https://vercel.com/enricoemanuel30s-projects/projeto-react/9fsHkp4gwRqzudv68hofk3x9XDiT]
+[JokenPô](https://vercel.com/enricoemanuel30s-projects/projeto-react/9fsHkp4gwRqzudv68hofk3x9XDiT)
